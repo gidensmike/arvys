@@ -1,26 +1,36 @@
+<!--
+//--*********--/
+CODE WRITTEN BY : GIDENS MICHAEL 
+SUBMITTED TO: ARVYS 
+AS: ASSIGNMENT 
+DATE: 15TH JUNE 2026
+
+//--
+
+Hello Boss, I did my best in this project and I also tried commenting as much as possible to make it understandable, if they is any questions you can reach out to me but I might not answer on time due to my schedule and engagement throughout the day -->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XO Game</title>
-  <!-- Lucide icons CDN -->
+  <title>Gidens TicTacToe Game</title>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
 
-  <!-- LOADING SCREEN -->
+  <!-- This is the Loading Screen Box-->
   <div id="screen-loading">
 
-    <!-- Night Sky SVG Background -->
+    <!--This is the Night Sky SVG Background -->
     <div class="night-scene" aria-hidden="true">
-      <!-- Stars layer (CSS animated) -->
+      <!-- This is the Stars layer (CSS animated) -->
       <div class="stars s1"></div>
       <div class="stars s2"></div>
       <div class="stars s3"></div>
 
-      <!-- Moon -->
+      <!--  This is the Big Moon you see on the sky -->
       <div class="moon">
         <div class="moon-crater c1"></div>
         <div class="moon-crater c2"></div>
@@ -146,15 +156,16 @@
           <span class="lx">X</span><span class="lo">O</span>
         </div>
       </div>
+      
+<!-- This is an animated Marquee, I decided to comment it out after cross checking the code again, I don't want to remove it so you can try it and see how it looks if you want, it's easy just uncomment it if you want -->
 
       <!-- Animated text marquee message -->
      <!-- <div class="load-marquee-wrap">
         <div class="load-marquee-track">
           <span class="load-marquee-text">Gidens Michael Little Project &mdash; I hope you like it &nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp; Gidens Michael Little Project &mdash; I hope you like it &nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp;</span>
         </div>
-      </div>
+      </div> -->
 
-      <!-- Rose icon replacing 🌹 emoji -->
       <h1 class="load-brand">
         Gidens Michael 
       </h1>
@@ -179,7 +190,7 @@
       </div>
     </div>
 
-    <div class="load-credit">�<span>Gidens Michael</span> &bull; 2026</div>
+    <div class="load-credit">©<span>Gidens Michael</span> &bull; 2026</div>
   </div>
 
   <!-- SCREEN 1: PICK MARK -->
@@ -295,11 +306,15 @@
   </div>
 
   <script src="js/main.js"></script>
+  
+  <!--I decided to use Internal JavaScript here, Abeg make it just dey here, you fit change am if you want -->
+  
   <script>
-    // Init Lucide icons after DOM ready
+    // Init Lucide icons after DOM is ready
     document.addEventListener('DOMContentLoaded', function () {
       if (window.lucide) lucide.createIcons();
     });
   </script>
 </body>
 </html>
+
