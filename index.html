@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XO Game</title>
+  <!-- Lucide icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="screen-loading">
+
+    <!-- Night Sky SVG Background -->
+    <div class="night-scene" aria-hidden="true">
+      <!-- Stars layer (CSS animated) -->
+      <div class="stars s1"></div>
+      <div class="stars s2"></div>
+      <div class="stars s3"></div>
+
+      <!-- Moon -->
+      <div class="moon">
+        <div class="moon-crater c1"></div>
+        <div class="moon-crater c2"></div>
+        <div class="moon-crater c3"></div>
+        <div class="moon-glow"></div>
+      </div>
+
+      <!-- Clouds -->
+      <div class="cloud cloud1"></div>
+      <div class="cloud cloud2"></div>
+
+      <!-- City silhouette + houses -->
+      <svg class="city-svg" viewBox="0 0 800 200" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background hills -->
+        <ellipse cx="150" cy="210" rx="200" ry="60" fill="#0d1117"/>
+        <ellipse cx="650" cy="210" rx="220" ry="55" fill="#0d1117"/>
+
+        <!-- Tall buildings far back -->
+        <rect x="30" y="90" width="30" height="120" fill="#111827"/>
+        <rect x="65" y="75" width="25" height="135" fill="#0f172a"/>
+        <rect x="95" y="100" width="20" height="110" fill="#111827"/>
+        <rect x="700" y="80" width="28" height="130" fill="#0f172a"/>
+        <rect x="732" y="95" width="22" height="115" fill="#111827"/>
+        <rect x="758" y="70" width="32" height="140" fill="#0f172a"/>
+
+        <!-- Building windows (lit) -->
+        <rect x="35" y="98" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.9"/>
+        <rect x="43" y="98" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.7"/>
+        <rect x="35" y="110" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.8"/>
+        <rect x="43" y="110" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.5"/>
+        <rect x="35" y="122" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.9"/>
+        <rect x="70" y="85" width="5" height="4" rx="1" fill="#93c5fd" opacity="0.8"/>
+        <rect x="78" y="85" width="5" height="4" rx="1" fill="#93c5fd" opacity="0.6"/>
+        <rect x="70" y="97" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.9"/>
+        <rect x="78" y="97" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.7"/>
+        <rect x="703" y="88" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.9"/>
+        <rect x="712" y="88" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.6"/>
+        <rect x="703" y="100" width="5" height="4" rx="1" fill="#93c5fd" opacity="0.8"/>
+        <rect x="712" y="100" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.9"/>
+        <rect x="736" y="103" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.7"/>
+        <rect x="744" y="103" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.9"/>
+        <rect x="763" y="80" width="5" height="4" rx="1" fill="#93c5fd" opacity="0.8"/>
+        <rect x="773" y="80" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.9"/>
+        <rect x="763" y="92" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.6"/>
+        <rect x="773" y="92" width="5" height="4" rx="1" fill="#fbbf24" opacity="0.8"/>
+
+        <!-- House 1 (left) -->
+        <rect x="140" y="148" width="60" height="62" fill="#1e293b"/>
+        <polygon points="140,148 200,148 170,118" fill="#162032"/>
+        <!-- chimney -->
+        <rect x="183" y="110" width="8" height="18" fill="#162032"/>
+        <!-- door -->
+        <rect x="163" y="178" width="14" height="32" rx="2" fill="#0f172a"/>
+        <!-- windows lit -->
+        <rect x="146" y="158" width="16" height="12" rx="2" fill="#fbbf24" opacity="0.85"/>
+        <rect x="168" y="158" width="16" height="12" rx="2" fill="#fbbf24" opacity="0.7"/>
+        <!-- warm glow under windows -->
+        <ellipse cx="154" cy="173" rx="9" ry="4" fill="#fbbf24" opacity="0.12"/>
+        <ellipse cx="176" cy="173" rx="9" ry="4" fill="#fbbf24" opacity="0.10"/>
+
+        <!-- House 2 (right) -->
+        <rect x="580" y="145" width="70" height="65" fill="#1e293b"/>
+        <polygon points="580,145 650,145 615,112" fill="#162032"/>
+        <rect x="628" y="104" width="9" height="20" fill="#162032"/>
+        <!-- door -->
+        <rect x="606" y="174" width="16" height="36" rx="2" fill="#0f172a"/>
+        <!-- windows lit -->
+        <rect x="586" y="155" width="17" height="13" rx="2" fill="#93c5fd" opacity="0.9"/>
+        <rect x="610" y="155" width="17" height="13" rx="2" fill="#fbbf24" opacity="0.85"/>
+        <rect x="634" y="155" width="10" height="13" rx="2" fill="#fbbf24" opacity="0.7"/>
+        <!-- glow -->
+        <ellipse cx="594" cy="171" rx="10" ry="4" fill="#93c5fd" opacity="0.12"/>
+        <ellipse cx="618" cy="171" rx="10" ry="4" fill="#fbbf24" opacity="0.10"/>
+
+        <!-- House 3 (center-left) -->
+        <rect x="290" y="155" width="50" height="55" fill="#1e293b"/>
+        <polygon points="290,155 340,155 315,130" fill="#162032"/>
+        <rect x="305" y="178" width="12" height="32" rx="2" fill="#0f172a"/>
+        <rect x="295" y="163" width="14" height="10" rx="2" fill="#fbbf24" opacity="0.9"/>
+        <rect x="316" y="163" width="14" height="10" rx="2" fill="#fbbf24" opacity="0.75"/>
+
+        <!-- House 4 (center-right) -->
+        <rect x="440" y="150" width="55" height="60" fill="#1e293b"/>
+        <polygon points="440,150 495,150 467,122" fill="#162032"/>
+        <rect x="459" y="176" width="13" height="34" rx="2" fill="#0f172a"/>
+        <rect x="446" y="160" width="15" height="11" rx="2" fill="#93c5fd" opacity="0.85"/>
+        <rect x="467" y="160" width="15" height="11" rx="2" fill="#fbbf24" opacity="0.9"/>
+
+        <!-- Street / ground -->
+        <rect x="0" y="205" width="800" height="20" fill="#0d1117"/>
+        <!-- street lamp left -->
+        <line x1="255" y1="205" x2="255" y2="168" stroke="#334155" stroke-width="2.5"/>
+        <circle cx="255" cy="165" r="5" fill="#fbbf24" opacity="0.9"/>
+        <ellipse cx="255" cy="168" rx="14" ry="5" fill="#fbbf24" opacity="0.12"/>
+        <!-- street lamp right -->
+        <line x1="530" y1="205" x2="530" y2="168" stroke="#334155" stroke-width="2.5"/>
+        <circle cx="530" cy="165" r="5" fill="#fbbf24" opacity="0.9"/>
+        <ellipse cx="530" cy="168" rx="14" ry="5" fill="#fbbf24" opacity="0.12"/>
+        <!-- street lamp center -->
+        <line x1="393" y1="205" x2="393" y2="168" stroke="#334155" stroke-width="2.5"/>
+        <circle cx="393" cy="165" r="5" fill="#fbbf24" opacity="0.9"/>
+        <ellipse cx="393" cy="168" rx="14" ry="5" fill="#fbbf24" opacity="0.12"/>
+      </svg>
+    </div>
+    <!-- end night scene -->
+
+    <!-- Semi-transparent overlay so content stays readable -->
+    <div class="load-overlay"></div>
+
+    <div class="load-content">
+
+      <!-- ARVYS Logo at the top -->
+      <div class="load-arvys-logo">
+      <p class="load-submitted">GIDENS PROJECT SUBMITTED TO</p>
+        <img src="assets/images/arvys-logo.svg" alt="Arvys Logo" class="arvys-logo-img" />
+        <p class="load-submitted">2026</p>
+      </div>
+
+      <!-- XO Ring Logo -->
+      <div class="load-logo-wrap">
+        <div class="load-logo-ring"></div>
+        <div class="load-logo-inner">
+          <span class="lx">X</span><span class="lo">O</span>
+        </div>
+      </div>
+
+      <!-- Animated text marquee message -->
+     <!-- <div class="load-marquee-wrap">
+        <div class="load-marquee-track">
+          <span class="load-marquee-text">Gidens Michael Little Project &mdash; I hope you like it &nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp; Gidens Michael Little Project &mdash; I hope you like it &nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp;</span>
+        </div>
+      </div>
+
+      <!-- Rose icon replacing ðŸŒ¹ emoji -->
+      <h1 class="load-brand">
+        Gidens Michael 
+      </h1>
+      <h1 class="load-title">
+        <span class="tic">TIC</span><span class="tac">-TAC-</span><span class="toe">TOE</span>
+      </h1>
+      <p class="load-subtitle">Arvys Project</p>
+
+      <div class="load-divider"></div>
+
+      <div class="load-progress-wrap">
+        <div class="load-progress-track">
+          <div class="load-progress-bar" id="load-bar"></div>
+        </div>
+        <div class="load-pct" id="load-pct">0%</div>
+      </div>
+
+      <div class="load-dots">
+        <div class="load-dot teal"></div>
+        <div class="load-dot gray"></div>
+        <div class="load-dot yellow"></div>
+      </div>
+    </div>
+
+    <div class="load-credit">©<span>Gidens Michael</span> &bull; 2026</div>
+  </div>
+
+  <!-- SCREEN 1: PICK MARK -->
+  <div id="screen-pick" class="screen">
+    <div class="logo">
+      <span class="x">X</span><span class="o">O</span>
+    </div>
+    <div class="card">
+      <h2>Pick Player <b class="x">&#x2715;</b> or <b class="o">&#x25EF;</b></h2>
+      <div class="mark-toggle">
+        <button class="x-btn active" onclick="selectMark('X')">&#x2715;</button>
+        <button class="o-btn" onclick="selectMark('O')">&#x25EF;</button>
+      </div>
+      <p class="notice">Remember : X goes first</p>
+      <p class="notice"><br></p>
+      <p class="notice">NOTE: When You choose Arvy, it now becomes a 2 player game</p>
+    </div>
+    <button class="btn-yellow" onclick="startGame('cpu')">Gidens vs Tinubu</button>
+    <button class="btn-teal" onclick="startGame('player')">Gidens vs Arvy</button>
+  </div>
+
+  <!-- SCREEN 2: GAME BOARD -->
+  <div id="screen-game" class="screen">
+    <div class="header">
+      <div class="logo">
+        <span class="x">X</span><span class="o">O</span>
+      </div>
+      <div class="turn-badge">
+        <span class="turn-symbol" id="turn-symbol">&#x2715;</span>
+        <span id="turn-text">TURN</span>
+      </div>
+      <button class="reset-btn" onclick="resetToMenu()" title="Restart">
+        <i data-lucide="rotate-ccw" width="18" height="18"></i>
+      </button>
+    </div>
+
+    <div class="board" id="board">
+      <div class="cell" onclick="cellClick(0)"></div>
+      <div class="cell" onclick="cellClick(1)"></div>
+      <div class="cell" onclick="cellClick(2)"></div>
+      <div class="cell" onclick="cellClick(3)"></div>
+      <div class="cell" onclick="cellClick(4)"></div>
+      <div class="cell" onclick="cellClick(5)"></div>
+      <div class="cell" onclick="cellClick(6)"></div>
+      <div class="cell" onclick="cellClick(7)"></div>
+      <div class="cell" onclick="cellClick(8)"></div>
+    </div>
+
+    <div class="scoreboard">
+      <div class="score-box x-score">
+        <div class="score-label" id="x-label">X (YOU)</div>
+        <div class="score-value" id="x-score">0</div>
+      </div>
+      <div class="score-box ties-score">
+        <div class="score-label">TIES</div>
+        <div class="score-value" id="ties-score">0</div>
+      </div>
+      <div class="score-box o-score">
+        <div class="score-label" id="o-label">O (TINUBU)</div>
+        <div class="score-value" id="o-score">0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: RESULT -->
+  <div id="screen-result" class="screen">
+    <div class="header">
+      <div class="logo">
+        <span class="x">X</span><span class="o">O</span>
+      </div>
+      <div class="turn-badge">
+        <span class="turn-symbol" id="result-turn-symbol">&#x2715;</span>
+        <span>TURN</span>
+      </div>
+      <button class="reset-btn" onclick="resetToMenu()" title="Restart">
+        <i data-lucide="rotate-ccw" width="18" height="18"></i>
+      </button>
+    </div>
+
+    <div class="board" id="result-board">
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    </div>
+
+    <div class="result-card">
+      <p class="you-won" id="result-subtitle">YOU WON!</p>
+      <div class="result-line x-wins" id="result-line">
+        <span class="sym" id="result-sym">&#x2715;</span>
+        <span id="result-text">TAKES THE ROUND</span>
+      </div>
+    </div>
+
+    <div class="result-btns">
+      <button class="btn-gray" onclick="resetToMenu()">QUIT</button>
+      <button class="btn-next" onclick="nextRound()">NEXT ROUND</button>
+    </div>
+
+    <div class="scoreboard">
+      <div class="score-box x-score">
+        <div class="score-label" id="result-x-label">X (YOU)</div>
+        <div class="score-value" id="result-x-score">0</div>
+      </div>
+      <div class="score-box ties-score">
+        <div class="score-label">TIES</div>
+        <div class="score-value" id="result-ties-score">0</div>
+      </div>
+      <div class="score-box o-score">
+        <div class="score-label" id="result-o-label">O (TINUBU)</div>
+        <div class="score-value" id="result-o-score">0</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Init Lucide icons after DOM ready
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
